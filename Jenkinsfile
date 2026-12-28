@@ -1,5 +1,6 @@
 pipeline {
 
+agent any
 environment{
     DOCKERHUB_CREDENTIALS = credentials('onkarzadbuke-dockerhub')
     DOCKER_IMG_NAME = 'pythonflaskapp'
@@ -26,20 +27,21 @@ stage('push image'){
 steps{
 sh 'docker push $DOCKER_IMG_PREFIX/$DOCKER_IMG_NAME:$DOCKER_IMG_TAG'
 
-    }
+     }
 
-}
+        }
+
+    }
 
 post {
 
 always {
+
 sh 'docker logout'
 
             }
 
-         }
-
-    }
+     }
 
 }
 
