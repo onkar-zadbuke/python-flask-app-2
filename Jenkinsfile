@@ -33,7 +33,7 @@ sh 'docker push $DOCKER_IMG_PREFIX/$DOCKER_IMG_NAME:$DOCKER_IMG_TAG'
 stage('K8s App Deployment'){
     steps{
 
-        sh 'kubectl -f apply /kubernetes-manifests -- kubeconfig /var/lib/jenkins/.kube/config'
+        sh 'kubectl apply -f /kubernetes-manifests --kubeconfig=/var/lib/jenkins/.kube/config'
     }
 }    
 
