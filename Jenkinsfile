@@ -2,7 +2,7 @@ pipeline {
 
 agent any
 environment{
-    DOCKERHUB_CREDENTIALS = credentials('onkarzadbuke-dockerhub')
+    DOCKERHUB_CREDENTIALS = credentials('docker-hub')
     DOCKER_IMG_NAME = 'pythonflaskapp'
     DOCKER_IMG_PREFIX = 'onkarzadbuke'
     DOCKER_IMG_TAG = 'v4'
