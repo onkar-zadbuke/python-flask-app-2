@@ -12,12 +12,11 @@ spec:
   template:
     metadata:
       labels:
-        app: vote    
+        app: vote
     spec:
       containers:
         - name: vote-container
           image: dockersamples/examplevotingapp_vote
-          Ports:
+          ports:
             - containerPort: 80
               name: vote
-
